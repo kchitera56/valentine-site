@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+
+  <!-- CRITICAL FOR MOBILE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont;
+    }
+
+    body {
+      margin: 0;
+      background: #fff0f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 16px;
+      border-radius: 18px;
+      text-align: center;
+      width: min(92vw, 360px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+      z-index: 2;
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: clamp(18px, 5vw, 22px);
+      margin: 12px 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 22px;
+      font-size: 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.35s ease, background 0.3s ease;
+      touch-action: manipulation;
+      min-width: 110px;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #adb5bd;
+      color: white;
+    }
+
+    /* YES goes fullscreen on mobile */
+    .yes-fullscreen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      font-size: clamp(36px, 10vw, 56px);
+      border-radius: 0;
+      z-index: 999;
+    }
+
+    /* Hearts */
+    .heart {
+      position: fixed;
+      top: -30px;
+      animation: fall linear forwards;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120dvh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <!-- MOBILE autoplay requires muted + playsinline -->
+    <video autoplay loop muted playsinline>
+      <source src="your-video.mp4" type="video/mp4">
+    </video>
+
+    <h1 id="question">Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+    const noMessages = [
+      "Are you sure?",
+      "Are you sure you're sure?",
+      "Better say yes",
+      "Babe please say yes",
+      "Babeee 😭"
+    ];
+
+    let noClicks = 0;
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const question = document.getElementById("question");
+    const card = document.getElementById("card");
+
+    noBtn.addEventListener("click", () => {
+      if (noClicks < noMessages.length) {
+        question.textContent = noMessages[noClicks];
+        noClicks++;
+
+        // Smooth scaling (mobile-safe)
+        const scale = Math.min(1 + noClicks * 0.45, 4);
+        yesBtn.style.transform = `scale(${scale})`;
+      }
+
+      if (noClicks >= 5) {
+        yesBtn.classList.add("yes-fullscreen");
+        noBtn.style.display = "none";
+        card.style.display = "none";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 90; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = Math.random() > 0.5 ? "💖" : "💘";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 22 + 18 + "px";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
